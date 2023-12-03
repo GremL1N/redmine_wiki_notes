@@ -28,13 +28,17 @@ def init_redmine_wiki_notes
   end
 end
 
-if Rails::VERSION::MAJOR >= 5 and Rails::VERSION::MINOR >= 1
-  reloader = ActiveSupport::Reloader
+if Rails::VERSION::MAJOR >= 6
+  require_relative 'lib/wiki_notes_application_hooks'
+  require_relative 'lib/wiki_notes_macros'
+elsif Rails::VERSION::MAJOR >= 5 and Rails::VERSION::MINOR >= 1
+  ActiveSupport::Reloader.to_prepare do
+    init_redmine_wiki_notes
+  end
 else
-  reloader = ActionDispatch::Callbacks
-end
-reloader.to_prepare do
-  init_redmine_wiki_notes
+  ActionDispatch::Callbacks.to_prepare do
+    init_redmine_wiki_notes
+  end
 end
 
 require 'RedCloth'
