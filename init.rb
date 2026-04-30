@@ -41,13 +41,19 @@ else
   end
 end
 
-require 'RedCloth'
+begin
+  # In Redmine 5.0 the RedCloth gem (4.x) is present
+  # In Redmine 6.1 it was dropped and RedCloth3 is vendored inside Redmine's own lib/ instead.
+  require 'RedCloth'
+rescue LoadError
+  # Redmine 6.1+: no RedCloth gem; RedCloth3 already loaded by Redmine core
+end
 Redmine::Plugin.register :redmine_wiki_notes do
   name 'Redmine Wiki Notes plugin'
-  author 'Daniel Seifert, Victor Laborie'
+  author 'Daniel Seifert, Victor Laborie, Evgenii Seliverstov'
   description 'Allows adding different kinds of notes into a wiki page'
-  url "http://www.github.com/GremL1N/redmine_wiki_notes" if respond_to?(:url)
-  version '0.0.4'
+  url "http://www.github.com/theirix/redmine_wiki_notes" if respond_to?(:url)
+  version '0.0.5'
   requires_redmine :version_or_higher => '2.3.0'
 
   RedCloth3::ALLOWED_TAGS << "div"

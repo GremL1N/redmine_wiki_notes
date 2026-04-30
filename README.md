@@ -1,6 +1,6 @@
 # Redmine Wiki Notes Plugin
 
-Supports Redmine from 4.0 to 5.0.
+Supports Redmine from 4.0 to 6.1.
 
 ## Plugin installation
 
@@ -60,4 +60,3 @@ For the contributors, please see the git commit log.
 ## License
 
 This plugin is released under the GPLv2.
-
